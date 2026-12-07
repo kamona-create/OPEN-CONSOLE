@@ -12,4 +12,4 @@
 8. The game runs on the main screen and receives player input in real time.
 
 ## FEATURES
-The game is an "OPEN-SOURCE" which allows players to make games and upload it in the "OPEN-MARKETPLACE",The games can be programed with "GDscript" or "Phaser".
+The platform is open-source which allows players to make their own games and upload it in the "OPEN-MARKETPLACE",The games can be programed with "GDscript" or "Phaser".
