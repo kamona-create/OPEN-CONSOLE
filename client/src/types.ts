@@ -1,7 +1,7 @@
 export type Player = {
     id: string;
-    name:string;
-    isReady:boolean;
+    name: string;
+    isReady: boolean;
 };
 
 export type Room = {
