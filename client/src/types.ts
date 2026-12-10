@@ -9,3 +9,11 @@ export type Room = {
     gameName: string;
     players: Player[];
 };
+
+export type Game = {
+    id: string;
+    name: string;
+    description: string;
+    players: string;
+    tag: string;
+};

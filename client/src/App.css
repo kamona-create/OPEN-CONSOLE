@@ -1,7 +1,132 @@
-main {
+.home {
   min-height: 100vh;
-  display: grid;
-  place-content: center;
-  gap: 12px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.home-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
   text-align: center;
+  padding: 48px 0 24px;
+}
+
+.home-header h1 {
+  font-size: clamp(40px, 7vw, 72px);
+  letter-spacing: -2px;
+  background: linear-gradient(90deg, #676767, #222222);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-header p {
+  color: #9aa0b5;
+  font-size: 18px;
+}
+
+.home-header button {
+  margin-top: 16px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: #474747;
+  color: #12121a;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.home-header button:hover {
+  background: #474747;
+  transform: translateY(-1px);
+}
+
+.games h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #e8e8ef;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid #24263a;
+  border-radius: 16px;
+  background: #14151f;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.game-card:hover {
+  border-color: #474747;
+  transform: translateY(-2px);
+}
+
+.game-tag {
+  align-self: flex-start;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #22d3ee;
+}
+
+.game-card h3 {
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.game-card p {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9aa0b5;
+}
+
+.game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.game-footer span {
+  font-size: 13px;
+  color: #6f7488;
+}
+
+.game-footer button {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #262a3f;
+  color: #e8e8ef;
+  font-size: 14px;
+}
+
+.game-footer button:hover {
+  background: #a78bfa;
+  color: #12121a;
+}
+
+.home-footer {
+  margin-top: auto;
+  text-align: center;
+  font-size: 13px;
+  color: #6f7488;
 }

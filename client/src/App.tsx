@@ -1,16 +1,8 @@
 import './App.css'
-
+import Home from './pages/Home'
 
 function App() {
-  const roomCode = "B9L1"
-
-  return (
-    <main>
-      <h1>OPEN CONSOLE</h1>
-      <p>Room: {roomCode}</p>
-      <button>Start Game</button>
-    </main>
-  )
+  return <Home />
 }
 
 export default App
