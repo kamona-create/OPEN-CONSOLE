@@ -1,0 +1,57 @@
+﻿OPEN CONSOLE - دليل التشغيل السريع / Quick Guide
+================================================
+
+1) المتطلبات / Requirements
+- Node.js 18+ و npm
+- لابتوب/تلفزيون للشاشة + موبايلات على نفس الواي فاي
+- متصفح حديث
+
+2) التحميل / Clone
+git clone https://github.com/kamona-create/OPEN-CONSOLE.git
+cd OPEN-CONSOLE
+
+3) تثبيت الحزم / Install
+ترمنال 1:
+cd Server
+npm install
+
+ترمنال 2:
+cd client
+npm install
+
+4) تشغيل السيرفر / Server
+cd Server
+npm run dev
+المتوقع: open-console server listening on http://0.0.0.0:3001
+
+5) تشغيل العميل / Client
+cd client
+npm run dev -- --host
+المتوقع رابطين:
+- http://localhost:5173        -> الشاشة (Screen)
+- http://<IP-اللابتوب>:5173    -> الموبايلات (Phone)
+
+6) اللعب / Play
+- الشاشة: Let's start > Your platform > Screen
+- الموبايل: Let's start > Your platform > Phone > الاسم + كود الغرفة > Join
+- أول لاعب يدخل = Host. الهوست يختار اللعبة ويبدأ.
+- الشاشة عرض فقط، والتحكم من الموبايل.
+
+7) الفايروول / Firewall (PowerShell كمسؤول - سطر واحد)
+New-NetFirewallRule -DisplayName "Open Console Dev 5173" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 5173 -Profile Any; New-NetFirewallRule -DisplayName "Open Console Dev 3001" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 3001 -Profile Any
+
+8) الإيقاف / Stop
+Ctrl + C في كل ترمنال.
+لو موقفش:
+$ports=@(3001,5173); foreach($port in $ports){ netstat -ano | Select-String ":$port\s" | ForEach-Object { $p=($_.ToString().Trim() -split '\s+')[-1]; if(($_ -match 'LISTENING') -and $p -match '^\d+$'){ Stop-Process -Id $p -Force -ErrorAction SilentlyContinue } } }
+
+9) مشاكل شائعة / Troubleshooting
+- "Connecting... / Connection lost": السيرفر مش شغال. شغّل npm run dev في ترمنال السيرفر.
+- "npm not recognized": على جهازنا Node portable: نفّذ أولاً
+  $env:PATH = "C:\Users\pc\nodejs;" + $env:PATH
+  ثم استخدم npm.cmd بدل npm.
+- "EPERM في System32": أنت واقف في مجلد غلط. cd للمشروع قبل npm install.
+- الموبايل مش بيفتح: تأكد نفس الواي فاي + الفايروول + استخدم http مش https.
+
+10) ملاحظة / Note
+هذه نسخة LAN محلية. النشر أونلاين محتاج استضافة منفصلة.
