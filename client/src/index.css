@@ -1,28 +1,54 @@
-* {
+﻿*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+@font-face {
+  font-family: 'Jersey 25';
+  src: url('/Jersey25-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --paper: #f6f1e7;
+  --paper-warm: #efe6d5;
+  --ink: #1c1a17;
+  --muted: #6a655d;
+  --line: #d6cfc0;
+  --line-strong: #1c1a17;
+  --accent: #e85d4a;
+  --accent-soft: #fde9e5;
+  --green: #1f7a6a;
+  --green-soft: #e4f1ee;
+  --surface: #fffdf8;
+  --danger: #c94332;
+  --radius: 6px;
+  --shadow: 4px 4px 0 rgba(28, 26, 23, 0.12);
+
+  --font-display: 'Jersey 25', 'Trebuchet MS', Tahoma, sans-serif;
+  --font-body: 'Trebuchet MS', 'Segoe UI', Tahoma, sans-serif;
+  font-family: var(--font-display), var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 
-  --bg: #0B0D12;
-  --surface: #141824;
-  --text: #F2F3F7;
-  --muted: #8A90A6;
-  --primary: #6C5CE7;
-  --accent: #00E0C6;
-   --border: #242A3A;
-  --danger: #FF5C7A;
-  --radius: 12px;
-
-  color: var(--text);
-  background: var(--bg);
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #fbf7ef 0, transparent 45%),
+    linear-gradient(180deg, var(--paper) 0%, #f2eadc 100%);
 }
 
 #root {
@@ -36,8 +62,31 @@ p {
   margin: 0;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-  border: 0;
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background: #f7d7d1;
+  color: var(--ink);
+}
+
+
+
