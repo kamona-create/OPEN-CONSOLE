@@ -1,57 +1,57 @@
-﻿OPEN CONSOLE - دليل التشغيل السريع / Quick Guide
-================================================
+﻿OPEN CONSOLE quick guide
 
-1) المتطلبات / Requirements
-- Node.js 18+ و npm
-- لابتوب/تلفزيون للشاشة + موبايلات على نفس الواي فاي
-- متصفح حديث
+1 Requirments
+Node js 18 plus and npm
+a laptop tv for the screen and phones on the same wifi
+modern browser
 
-2) التحميل / Clone
-git clone https://github.com/kamona-create/OPEN-CONSOLE.git
-cd OPEN-CONSOLE
+2 Clone
+git clone https github com kamona create OPEN CONSOLE git
+cd OPEN CONSOLE
 
-3) تثبيت الحزم / Install
-ترمنال 1:
+3 Install
+Terminal 1
 cd Server
 npm install
 
-ترمنال 2:
+Terminal 2
 cd client
 npm install
 
-4) تشغيل السيرفر / Server
+4 Run Server
 cd Server
 npm run dev
-المتوقع: open-console server listening on http://0.0.0.0:3001
+expected open console server listening on http 0 0 0 0 3001
 
-5) تشغيل العميل / Client
+5 Run Client
 cd client
 npm run dev -- --host
-المتوقع رابطين:
-- http://localhost:5173        -> الشاشة (Screen)
-- http://<IP-اللابتوب>:5173    -> الموبايلات (Phone)
+expected two urls
+http localhost 5173 screen
+http your computer ip 5173 phones
 
-6) اللعب / Play
-- الشاشة: Let's start > Your platform > Screen
-- الموبايل: Let's start > Your platform > Phone > الاسم + كود الغرفة > Join
-- أول لاعب يدخل = Host. الهوست يختار اللعبة ويبدأ.
-- الشاشة عرض فقط، والتحكم من الموبايل.
+6 Play
+screen Lets start Your platform Screen
+phone Lets start Your platform Phone name and room code Join
+first player is Host host picks game and starts
+screen is display only controls from phone
 
-7) الفايروول / Firewall (PowerShell كمسؤول - سطر واحد)
-New-NetFirewallRule -DisplayName "Open Console Dev 5173" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 5173 -Profile Any; New-NetFirewallRule -DisplayName "Open Console Dev 3001" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 3001 -Profile Any
+7 Firewall PowerShell as Admin one line
+New NetFirewallRule DisplayName Open Console Dev 5173 Direction Inbound Action Allow Protocol TCP LocalPort 5173 Profile Any
+New NetFirewallRule DisplayName Open Console Dev 3001 Direction Inbound Action Allow Protocol TCP LocalPort 3001 Profile Any
 
-8) الإيقاف / Stop
-Ctrl + C في كل ترمنال.
-لو موقفش:
-$ports=@(3001,5173); foreach($port in $ports){ netstat -ano | Select-String ":$port\s" | ForEach-Object { $p=($_.ToString().Trim() -split '\s+')[-1]; if(($_ -match 'LISTENING') -and $p -match '^\d+$'){ Stop-Process -Id $p -Force -ErrorAction SilentlyContinue } } }
+8 Stop
+Ctrl C in each terminal
+if stuck
+ports 3001 5173 then netstat ano findstr 3001 5173 then taskkill PID number F
 
-9) مشاكل شائعة / Troubleshooting
-- "Connecting... / Connection lost": السيرفر مش شغال. شغّل npm run dev في ترمنال السيرفر.
-- "npm not recognized": على جهازنا Node portable: نفّذ أولاً
-  $env:PATH = "C:\Users\pc\nodejs;" + $env:PATH
-  ثم استخدم npm.cmd بدل npm.
-- "EPERM في System32": أنت واقف في مجلد غلط. cd للمشروع قبل npm install.
-- الموبايل مش بيفتح: تأكد نفس الواي فاي + الفايروول + استخدم http مش https.
+9 Common problms
+Connecting Connection lost server is not runing start npm run dev in server terminal
+npm not recognized on this machine Node portable run first
+env PATH C Users pc nodejs plus env PATH
+then use npm cmd instead of npm
+EPERM in System32 you are in wrong folder cd to project before npm install
+phone cant open make sure same wifi firewall and use http not https
 
-10) ملاحظة / Note
-هذه نسخة LAN محلية. النشر أونلاين محتاج استضافة منفصلة.
+10 Note
+This is a local lan version online deploy needs hosting
