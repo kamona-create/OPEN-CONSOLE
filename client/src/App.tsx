@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ErrorCode, GameAction, GameId, Lang, PhoneView, ScreenView } from '../../shared/types'
 import './App.css'
 import { getInitialLang, otherLang, saveLang, STRINGS } from './i18n'
@@ -74,7 +74,6 @@ function App() {
     function onConnect() {
       setConnected(true)
       setNotice(null)
-      // rejoin active session
       if (page === 'screen') {
         const saved = loadJSON<ScreenSession>(SCREEN_KEY)
         if (saved) {
@@ -111,7 +110,6 @@ function App() {
               setPhoneSession(next)
               saveJSON(PHONE_KEY, next)
             } else {
-              // keep session but show notice; user may retype code
               setNotice(t.notice[res.error as ErrorCode] ?? t.notice.roomNotFound)
             }
           })
@@ -128,7 +126,6 @@ function App() {
     }
     function onPhoneView(view: PhoneView) {
       setPhoneView(view)
-      // sync language with room if host hasn't forced? no, room lang is display lang; keep user preference
     }
     function onRoomClosed() {
       setScreenView(null)
@@ -167,7 +164,6 @@ function App() {
   function toggleLang() {
     const next = otherLang(lang)
     setLang(next)
-    // inform server if we're host in lobby
     if (phoneView?.isHost && phoneView.phase === 'lobby') {
       socket.emit('room:setLang', { lang: next })
     }
@@ -269,12 +265,14 @@ function App() {
     <div className="app">
       <div className="topbar">
         <button type="button" className="brand-mark" onClick={() => setPage('start')}>
-          <img className="brand-logo" src="/logo.png" alt="" aria-hidden="true" />
+          <img className="brand-logo" src="/logo.jpeg" alt="" aria-hidden="true" />
           {t.brand}
         </button>
         <div className="topbar-right">
           <span className={`conn ${connected ? 'ok' : 'off'}`} aria-label={connected ? 'connected' : 'disconnected'} />
-          <button type="button" className="lang-btn" onClick={toggleLang}>{lang === 'en' ? 'عربي' : 'EN'}</button>
+          <button type="button" className="lang-btn" onClick={toggleLang}>
+            {lang === 'en' ? 'عربي' : 'EN'}
+          </button>
         </div>
       </div>
 
@@ -304,7 +302,6 @@ function App() {
   }
 
   if (page === 'screen') {
-    // screen display: lobby or active game. no controls except leave.
     if (!screenView) {
       return shell(
         <main className="panel screen-loading">
@@ -332,7 +329,6 @@ function App() {
     return shell(<DrawScreen t={t} view={screenView} game={game} onLeave={leaveScreen} />)
   }
 
-  // phone
   if (!phoneView) {
     return shell(
       <PhoneJoin
@@ -369,4 +365,3 @@ function App() {
 }
 
 export default App
-

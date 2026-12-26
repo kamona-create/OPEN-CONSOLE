@@ -24,7 +24,7 @@ const en = {
   brand: 'Open Console',
   start: {
     eyebrow: 'Game night, sorted',
-    title: 'The TV is the screen.\nYour phones are the remotes.',
+    title: 'The TV is the screen.in Your phones are the remotes.',
     sub: 'Pick a game, get a room code, and let everyone join from their own phone.',
     cta: "Let's start",
     footer: 'Built for game nights.',

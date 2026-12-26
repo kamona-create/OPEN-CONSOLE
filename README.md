@@ -1,108 +1,66 @@
-Open Console
+# Open Console
 
-Open Console is a local party games platform where the tv or pc browser is the shared screen and every phone becomes a controler
+Open Console is a local party-games platform: the TV/PC browser is the shared screen, and each player's phone is their controller.
 
-the current mvp is designed to run on a home wifi network lan no online hosting is required
+## How it works
 
-What is inside
+1. Open the client on a TV or PC browser and choose **Screen**
+2. The screen creates a room and shows a room code
+3. Players open the same client on their phones, choose **Phone**, then enter the code and their name
+4. The first player to join becomes the host and picks the game from their phone
+5. The game runs on the big screen while phones send the input
 
-room codes for joining from phones
-first player to join becomes the host
-screen is display only all controls are on the phone
-arabic english ui with rtl ltr toggle
-three games
-Imposter
-Fastio
-Draw and Guess
+## Games (MVP)
 
-Project structre
+- **Imposter** — everyone gets the same secret word except one player
+- **Fastio** — fast quiz, speed earns pointss
+- **Draw & Guess** — one player draws, the others guess
 
-client React TypeScript Vite frontend
-Server Node js Socket IO realtime server
-shared types ts shared client server contract
-guide quick run guide and troubleshooting notes
+## Stack
 
-Requirments
+- `client/` — React + TypeScript + Vite
+- `server/` — Node.js + Socket.IO (TypeScript, run with `tsx`)
+- `shared/types.ts` — shared client/server contract
 
-Node js 18 plus and npm
-a tv or pc browser for the screen
-phone browsers on the same wifi network
+## important!!
+this project only avilable on pc/laptop and local only. wait for updates soon
+## Run locally (LAN MVP)
 
-Run localy
+Install dependencies:
 
-1 Install dependancies
+```bash
+cd client && npm install
+cd ../server && npm install
+```
 
-open two terminals in the project folder
+Start the server (terminal 1):
 
-Terminal 1 server
-cd Server
-npm install
-
-Terminal 2 client
-cd client
-npm install
-
-2 Start the server
-
-Terminal 1
-cd Server
+```bash
+cd server
 npm run dev
+```
 
-You should see
-open console server listening on http 0 0 0 0 3001
+Start the client (terminal 2):
 
-3 Start the client
-
-Terminal 2
+```bash
 cd client
 npm run dev -- --host
+```
 
-Vite prints two urls
+Then:
 
-http localhost 5173 use this on the tv pc screen
-http your computer ip 5173 use this on phones on the same wifi
+- open the client URL on the TV/PC and pick **Screen**
+- open the same URL on phones (same Wi-Fi) and pick **Phone**
 
-4 Play
+The Vite dev server proxies `/socket.io` to `http://localhost:3001`
 
-1 On the tv pc open http localhost 5173
-2 Choose Screen
-3 On each phone open http your computer ip 5173
-4 Choose Phone enter the player name and room code then join
-5 The first player is the host The host selects the game and starts it from the phone
+## Notes
 
-Windows portable Node note
+- The screen is display-only. Game controls are on the phone
+- The first player to joiin a room is the host
+- UI supports English and Arabic (toggle in the top bar)
 
-On the current developement machine Node is available as a portable install
+## License
 
-C Users pc nodejs
+See `LICENSE`
 
-If npm is not recognized in PowerShell use
-
-env PATH C Users pc nodejs plus env PATH
-npm cmd install
-npm cmd run dev
-
-On a normal machine with Node installed globaly plain npm works
-
-Firewall
-
-If phones cannot load the client url allow ports 5173 and 3001 in Windows Firewall
-
-Run PowerShell as Administrator
-
-New NetFirewallRule DisplayName Open Console Dev 5173 Direction Inbound Action Allow Protocol TCP LocalPort 5173 Profile Any
-New NetFirewallRule DisplayName Open Console Dev 3001 Direction Inbound Action Allow Protocol TCP LocalPort 3001 Profile Any
-
-Stop the app
-
-In each terminal press
-
-Ctrl C
-
-If the processes remain see guide guide txt
-
-Notes
-
-All devices must be on the same wifi network
-The screen never controls the game the phone does
-The screen shows the room lobby and game display only
